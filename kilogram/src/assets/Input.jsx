@@ -17,5 +17,7 @@ const Input = styled.input.attrs((props) => ({
     color: #aaacb0;
   }
 `;
-
+function Input({ children, ...rest }) {
+  return <StyledInput {...rest}>{children}</StyledInput>;
+}
 export default Input;
