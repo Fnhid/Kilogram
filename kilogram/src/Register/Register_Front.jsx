@@ -1,6 +1,8 @@
-import React from "react";
+import { Auth, createUserWithEmailAndPassword } from "../firebase";
+
+import React, { useState } from "react";
 /* import Button from "./assets/Button"; */
-import Input from "./Input";
+/* import Input from "./Input"; */
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
 
@@ -53,6 +55,23 @@ const Button = styled.button`
   margin-top: 23px;
 `;
 
+const Input = styled.input.attrs((props) => ({
+  placeholder: props.placeholder,
+}))`
+  width: 268px;
+  height: 36px;
+
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 5px;
+
+  margin-bottom: 9px;
+
+  ::placeholder {
+    color: #aaacb0;
+  }
+`;
+
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
 })`
@@ -69,6 +88,21 @@ export default function Register_Front({
   onChange,
   onCreate,
 }) {
+  const [registerEmail, setRegisterEmail] = useState("");
+  const [registerPassword, setRegisterPassword] = useState("");
+
+  const register = async () => {
+    try {
+      const user = await createUserWithEmailAndPassword(
+        Auth,
+        registerEmail,
+        registerPassword
+      );
+      console.log(user);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
   return (
     <StyledDiv0>
       <StyledDiv1>
@@ -78,7 +112,9 @@ export default function Register_Front({
             name="email"
             type="text"
             placeholder="휴대전화 또는 이메일 주소"
-            onChange={onChange}
+            onChange={(e) => {
+              setRegisterEmail(e.target.value);
+            }}
             value={email}
           />
           <Input
@@ -99,12 +135,14 @@ export default function Register_Front({
             type="passwd"
             name="password"
             placeholder="비밀번호"
-            onChange={onChange}
+            onChange={(e) => {
+              setRegisterPassword(e.target.value);
+            }}
             value={password}
           />
         </StyledDiv2>
         <div>
-          <Button name="LogIn" onClick={onCreate}>
+          <Button name="LogIn" onClick={register}>
             회원가입
           </Button>
         </div>
