@@ -36,7 +36,7 @@ export default function CreateUser({
       <Input
         name="name"
         type="text"
-        placeholder="사용자 이름"
+        placeholder="성명"
         onChange={onChange}
         value={name}
       />

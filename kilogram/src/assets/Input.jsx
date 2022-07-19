@@ -1,9 +1,9 @@
 import React from "react";
 import styled from "styled-components";
 
-const StyledInput = styled.input.attrs({
-  placeholder: "hello"
-})
+const Input = styled.input.attrs(props => ({
+  placeholder: props.placeholder
+}))
 `
   width: 268px;
   height: 36px;
@@ -16,10 +16,8 @@ const StyledInput = styled.input.attrs({
   margin-bottom: 10px;
 
   ::placeholder {
-    color: black;
+    color: #AAACB0;
   }
 `;
 
-export default function Input({ children }) {
-  return <StyledInput>{children}</StyledInput>;
-}
+export default Input;
