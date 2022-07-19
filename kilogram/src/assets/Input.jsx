@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-const Input = styled.input.attrs((props) => ({
+const StyledInput = styled.input.attrs((props) => ({
   placeholder: props.placeholder,
 }))`
   width: 268px;
