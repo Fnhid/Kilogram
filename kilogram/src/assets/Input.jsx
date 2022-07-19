@@ -1,7 +1,10 @@
 import React from "react";
 import styled from "styled-components";
 
-const StyledInput = styled.input`
+const StyledInput = styled.input.attrs({
+  placeholder: "hello"
+})
+`
   width: 268px;
   height: 36px;
   top: 240px;
