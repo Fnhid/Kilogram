@@ -1,14 +1,15 @@
 import { useState } from "react";
 import "./App.css";
 import CreateUser from "./CreateUser";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <div className="App">
-      <CreateUser />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route exact path="/sign_in" element={<CreateUser />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
