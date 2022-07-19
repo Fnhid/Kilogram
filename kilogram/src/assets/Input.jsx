@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-const Input = styled.input.attrs(props => ({
+const StyledInput = styled.input.attrs(props => ({
   placeholder: props.placeholder
 }))
 `
@@ -19,5 +19,7 @@ const Input = styled.input.attrs(props => ({
     color: #AAACB0;
   }
 `;
-
+function Input({children, ...rest}){
+  return <StyledInput {...rest}>{children}</StyledInput>
+}
 export default Input;

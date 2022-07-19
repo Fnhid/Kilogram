@@ -12,6 +12,7 @@ const StyledButton = styled.button`
   color: white;
 `;
 
-export default function Button({ children }) {
-  return <StyledButton>{children}</StyledButton>;
+function Button({children, ...rest}){
+  return <StyledButton {...rest}>{children}</StyledButton>
 }
+export default Button;
