@@ -7,7 +7,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route exact path="/sign_in" element={<CreateUser />} />
+        <Route exact path="/sign_up" element={<CreateUser />} />
       </Routes>
     </BrowserRouter>
   );

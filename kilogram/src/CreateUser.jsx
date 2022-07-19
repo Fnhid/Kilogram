@@ -84,7 +84,7 @@ export default function CreateUser({
           <Input
             name="name"
             type="text"
-            placeholder="사용자 이름"
+            placeholder="성명"
             onChange={onChange}
             value={name}
           />
@@ -105,7 +105,7 @@ export default function CreateUser({
         </StyledDiv2>
         <div>
           <Button name="LogIn" onClick={onCreate}>
-            로그인
+            회원가입
           </Button>
         </div>
       </StyledDiv1>
