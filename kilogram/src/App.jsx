@@ -1,13 +1,13 @@
 import { useState } from "react";
 import "./App.css";
-import CreateUser from "./CreateUser";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Register_Front from "./Register/Register_Front";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route exact path="/sign_in" element={<CreateUser />} />
+        <Route exact path="/sign_in" element={<Register_Front />} />
       </Routes>
     </BrowserRouter>
   );

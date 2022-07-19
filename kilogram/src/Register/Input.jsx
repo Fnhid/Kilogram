@@ -1,4 +1,6 @@
-import React from "react";
+import { firebaseAuth, createUserWithEmailAndPassword } from "../firebase";
+
+import React, { useState } from "react";
 import styled from "styled-components";
 
 const StyledInput = styled.input.attrs((props) => ({
@@ -17,7 +19,14 @@ const StyledInput = styled.input.attrs((props) => ({
     color: #aaacb0;
   }
 `;
+
+const [registerEmail, setRegisterEmail] = useState("");
+const [registerPassword, setRegisterPassword] = useState("")
+const [errorMsg, setErrorMsg] = useState(" ") 
+
+
 function Input({ children, ...rest }) {
+  const 
   return <StyledInput {...rest}>{children}</StyledInput>;
 }
 export default Input;

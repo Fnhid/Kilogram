@@ -1,8 +1,8 @@
 import React from "react";
 /* import Button from "./assets/Button"; */
-import Input from "./assets/Input";
+import Input from "./Input";
 import styled from "styled-components";
-import logo from "./assets/logo.svg";
+import logo from "../assets/logo.svg";
 
 const StyledDiv0 = styled.div`
   align-items: center;
@@ -61,7 +61,7 @@ const HeaderImg = styled.img.attrs({
   margin-top: 26px;
 `;
 
-export default function CreateUser({
+export default function Register_Front({
   username,
   name,
   email,
