@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import PhoneFrameSrc from "../assets/img/phone_frame.png";
 import PhoneSrc1 from "../assets/img/phone1.png";
 import PhoneSrc2 from "../assets/img/phone2.png";
 import logo from "../assets/logo.svg";
@@ -52,8 +53,8 @@ const StyledDiv5 = styled.div`
 `
 
 
-const Phone1 = styled.img.attrs({
-  src: `${PhoneSrc1}`,
+const PhoneFrame = styled.img.attrs({
+  src: `${PhoneFrameSrc}`,
 })`
   display: absolute;
   top: 25%;
@@ -63,8 +64,8 @@ const Phone1 = styled.img.attrs({
   z-index: 1;
 `;
 
-const Phone2 = styled.img.attrs({
-  src: `${PhoneSrc2}`,
+const Phone1 = styled.img.attrs({
+  src: `${PhoneSrc1}`,
 })`
   display: absolute;
   top: 50%;
@@ -88,8 +89,8 @@ export default function Login_Front() {
     <StyledDiv0>
       <StyledDiv1>
         <StyledDiv2>
+          <PhoneFrame />
           <Phone1 />
-          <Phone2 />
         </StyledDiv2>
         <StyledDiv3>
           <StyledDiv4>
