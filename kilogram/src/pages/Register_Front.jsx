@@ -1,10 +1,11 @@
-import { Auth, createUserWithEmailAndPassword } from "../../firebase.js";
-
+import { Auth, createUserWithEmailAndPassword, database } from "../../firebase";
+import { async } from "@firebase/util";
+import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";
-/* import Button from "./assets/Button"; */
-/* import Input from "./Input"; */
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
+
+import { useNavigate } from "react-router-dom";
 
 const StyledDiv0 = styled.div`
   align-items: center;
@@ -80,29 +81,58 @@ const HeaderImg = styled.img.attrs({
   margin-top: 26px;
 `;
 
-export default function Register_Front({
-  username,
-  name,
-  email,
-  password,
-  onChange,
-  onCreate,
-}) {
-  const [registerEmail, setRegisterEmail] = useState("");
-  const [registerPassword, setRegisterPassword] = useState("");
+/* async function writeUserData(username, name, email) {
+  try {
+    const docRef = await addDoc(collection(database, "users"), {
+      username: username,
+      name: name,
+      email: email,
+    });
+    console.log(docRef.id);
+  } catch (error) {
+    console.log(error.message);
+    setException(error.message);
+  } */
+
+/* const db = getDatabase();
+  set(ref(db, "users/" + username), {
+    username: username,
+    email: email,
+    name: name,
+  }); 
+} */
+
+function Register_Front() {
+  const [email, setEmail] = useState("");
+  const [password, setpassword] = useState("");
+  const [exception, setException] = useState(" ");
+  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
 
   const register = async () => {
     try {
-      const user = await createUserWithEmailAndPassword(
-        Auth,
-        registerEmail,
-        registerPassword
-      );
+      setException(" ");
+      const user = await createUserWithEmailAndPassword(Auth, email, password);
+      const docRef = await addDoc(collection(database, "users"), {
+        username: username,
+        name: name,
+        email: email,
+      });
       console.log(user);
+      console.log(docRef.id);
     } catch (error) {
-      console.log(error.message);
+      /* console.log(error.message); */
+      setException(error.message);
     }
   };
+
+  const navigate = useNavigate();
+  const toLogin = () => navigate("/login");
+
+  /*   const onSubmit = () => {
+    register();
+    writeUserData(username, name, email);
+  }; */
   return (
     <StyledDiv0>
       <StyledDiv1>
@@ -113,7 +143,7 @@ export default function Register_Front({
             type="text"
             placeholder="휴대전화 또는 이메일 주소"
             onChange={(e) => {
-              setRegisterEmail(e.target.value);
+              setEmail(e.target.value);
             }}
             value={email}
           />
@@ -121,14 +151,18 @@ export default function Register_Front({
             name="name"
             type="text"
             placeholder="성명"
-            onChange={onChange}
+            onChange={(e) => {
+              setName(e.target.value);
+            }}
             value={name}
           />
           <Input
             name="username"
             type="text"
             placeholder="사용자 이름"
-            onChange={onChange}
+            onChange={(e) => {
+              setUsername(e.target.value);
+            }}
             value={username}
           />
           <Input
@@ -136,7 +170,7 @@ export default function Register_Front({
             name="password"
             placeholder="비밀번호"
             onChange={(e) => {
-              setRegisterPassword(e.target.value);
+              setpassword(e.target.value);
             }}
             value={password}
           />
@@ -147,9 +181,12 @@ export default function Register_Front({
           </Button>
         </div>
       </StyledDiv1>
+      <span>{exception}</span>
       <StyledDiv3>
         <p>계정이 있으신가요? </p>
-        <a style={{ marginLeft: "1rem", color: "#6291ff" }}>로그인</a>
+        <a onClick={toLogin} style={{ marginLeft: "1rem", color: "#6291ff" }}>
+          로그인
+        </a>
       </StyledDiv3>
       <p style={{ margin: "20px" }}>앱을 다운로드하세요.</p>
       <p style={{ position: "absolute", bottom: "24px", color: "#ababab" }}>
@@ -158,3 +195,5 @@ export default function Register_Front({
     </StyledDiv0>
   );
 }
+
+export default Register_Front;
