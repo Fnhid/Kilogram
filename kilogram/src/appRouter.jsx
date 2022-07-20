@@ -7,8 +7,8 @@ export default function appRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route exact path="/register" element={<Register_Front />} />
-        <Route exact path="/login" element={<Login />} />
+        <Route path="/register" element={<Register_Front />} />
+        <Route path="/login" element={<Login_Front />} />
       </Routes>
     </BrowserRouter>
   );
