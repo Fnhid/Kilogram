@@ -9,6 +9,8 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
 
+import { useNavigate } from "react-router-dom";
+
 const StyledDiv0 = styled.div`
   align-items: center;
   flex-direction: column;
@@ -128,6 +130,9 @@ function Register_Front() {
     }
   };
 
+  const navigate = useNavigate();
+  const toLogin = () => navigate("/login");
+
   /*   const onSubmit = () => {
     register();
     writeUserData(username, name, email);
@@ -183,7 +188,9 @@ function Register_Front() {
       <span>{exception}</span>
       <StyledDiv3>
         <p>계정이 있으신가요? </p>
-        <a style={{ marginLeft: "1rem", color: "#6291ff" }}>로그인</a>
+        <a onClick={toLogin} style={{ marginLeft: "1rem", color: "#6291ff" }}>
+          로그인
+        </a>
       </StyledDiv3>
       <p style={{ margin: "20px" }}>앱을 다운로드하세요.</p>
       <p style={{ position: "absolute", bottom: "24px", color: "#ababab" }}>
