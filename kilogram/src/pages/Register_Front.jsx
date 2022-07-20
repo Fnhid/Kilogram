@@ -1,8 +1,4 @@
-import {
-  Auth,
-  createUserWithEmailAndPassword,
-  database,
-} from "../../firebase.js";
+import { Auth, createUserWithEmailAndPassword, database } from "../../firebase";
 import { async } from "@firebase/util";
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";

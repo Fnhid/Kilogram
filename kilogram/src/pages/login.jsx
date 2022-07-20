@@ -1,4 +1,4 @@
-import React from "react";
+/* import React from "react";
 import styled from "styled-components";
 import phone1 from "./assets/img/phone1.png";
 import phone2 from "./assets/img/phone2.png";
@@ -19,3 +19,4 @@ const phone2 = styled.img.attrs({
 export default function Login() {
   return <mainContainer></mainContainer>;
 }
+ */
