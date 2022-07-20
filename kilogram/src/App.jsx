@@ -7,7 +7,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route exact path="/sign_in" element={<Register_Front />} />
+        <Route exact path="/register" element={<Register_Front />} />
       </Routes>
     </BrowserRouter>
   );
