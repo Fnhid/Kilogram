@@ -1,4 +1,4 @@
-import { Auth, createUserWithEmailAndPassword } from "../firebase";
+import { Auth, createUserWithEmailAndPassword } from "../firebase.js";
 
 import React, { useState } from "react";
 /* import Button from "./assets/Button"; */
