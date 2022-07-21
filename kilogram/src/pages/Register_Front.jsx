@@ -1,4 +1,8 @@
-import { Auth, createUserWithEmailAndPassword, database } from "../../firebase.js";
+import {
+  Auth,
+  createUserWithEmailAndPassword,
+  database,
+} from "../../firebase.js";
 import { async } from "@firebase/util";
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";
@@ -176,7 +180,7 @@ function Register_Front() {
           />
         </StyledDiv2>
         <div>
-          <Button name="LogIn" onClick={register}>
+          <Button name="Register" onClick={register}>
             회원가입
           </Button>
         </div>

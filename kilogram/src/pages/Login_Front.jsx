@@ -62,7 +62,7 @@ const StyledDiv2 = styled.div`
   border-radius: 1px;
   align-items: center;
   flex-direction: column;
-  z-index: 2;
+
   display: flex;
   
 `;
@@ -97,6 +97,50 @@ const HeaderImg = styled.img.attrs({
   margin-top: 26px;
 `;
 
+const InputContainer = styled.div`
+  margin-top: 33px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+`;
+
+const Input = styled.input.attrs((props) => ({
+  placeholder: props.placeholder,
+}))`
+  width: 268px;
+  height: 36px;
+
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 5px;
+
+  margin-bottom: 9px;
+
+  ::placeholder {
+    color: #aaacb0;
+  }
+`;
+
+const ButtonsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+`;
+
+const Button = styled.button`
+  width: 267px;
+  height: 32px;
+
+  background: #0095f6;
+  border-radius: 5px;
+  border: none;
+  color: white;
+
+  margin-top: 23px;
+`;
+
 export default function Login_Front() {
   return (
     <RootDiv>
@@ -109,7 +153,28 @@ export default function Login_Front() {
           <StyledDiv1>
             <StyledDiv2>
               <HeaderImg />
+              <InputContainer>
+                <Input
+                  name="email"
+                  type="text"
+                  placeholder="전화번호, 사용자 이름 또는 이메일"
+                  onChange={null}
+                  value={null}
+                />
+                <Input
+                  name="passwd"
+                  type="password"
+                  placeholder="비밀번호"
+                  onChange={null}
+                  value={null}
+                />
+              </InputContainer>
+              <ButtonsContainer>
+                <Button name="LogIn">로그인</Button>
+                <Button name="Register">회원가입</Button>
+              </ButtonsContainer>
             </StyledDiv2>
+            <p style={{ margin: "20px" }}>앱을 다운로드하세요</p>
           </StyledDiv1>
         </StyledArt>
       </StyledMain>
