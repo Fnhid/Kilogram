@@ -1,9 +1,9 @@
 import React from "react";
 import Register_Front from "./pages/Register_Front";
-import Login from "./pages/login";
+import Login_Front from "./pages/Login_Front";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-export default function appRouter() {
+export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>

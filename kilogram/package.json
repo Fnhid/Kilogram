@@ -1,6 +1,6 @@
 {
   "name": "kilogram",
-  "private": true,
+  "private": "true",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@firebase/util": "^1.6.3",
     "dotenv": "^16.0.1",
     "firebase": "^9.9.0",
     "global": "^4.4.0",
