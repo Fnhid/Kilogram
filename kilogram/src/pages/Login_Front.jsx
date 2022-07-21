@@ -1,11 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import PhoneFrameSrc from "../assets/img/phone_frame.png";
 import PhoneSrc1 from "../assets/img/phone1.png";
 import PhoneSrc2 from "../assets/img/phone2.png";
-import AppStoreSrc from "../assets/img/appstore.png"
-import PlayStoreSrc from "../assets/img/playstore.png"
+import AppStoreSrc from "../assets/img/appstore.png";
+import PlayStoreSrc from "../assets/img/playstore.png";
 import logo from "../assets/logo.svg";
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+} from "firebase/auth";
+import { Auth } from "../../firebase";
+import { async } from "@firebase/util";
+import { useNavigate } from "react-router-dom";
 
 const StyledArt = styled.article`
   height: 1030px;
@@ -67,14 +75,13 @@ const StyledDiv2 = styled.div`
   width: 70%;
   display: flex;
   margin: -10% 10px 5% 0px;
-  background: #FFFFFF;
-  border: 1px solid #DBDBDB;
+  background: #ffffff;
+  border: 1px solid #dbdbdb;
   border-radius: 1px;
   align-items: center;
   flex-direction: column;
 
   display: flex;
-  
 `;
 const StyledDiv3 = styled.div`
   display: flex;
@@ -90,18 +97,17 @@ const StyledDiv4 = styled.div`
   width: 100%;
 `;
 
-
 const LineDivLeft = styled.div`
   height: 1px;
   width: 100px;
-  background: #DBDBDB;
+  background: #dbdbdb;
   margin-left: 1%;
   margin-right: 5%;
 `;
 const LineDivRight = styled.div`
   height: 1px;
   width: 100px;
-  background: #DBDBDB;
+  background: #dbdbdb;
   margin-left: 5%;
   margin-right: 1%;
 `;
@@ -192,6 +198,27 @@ const Button = styled.button`
 `;
 
 export default function Login_Front() {
+  const [exception, setException] = "";
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [user, setUser] = useState({});
+  /*   onAuthStateChanged(Auth, (currentUser) => {
+    setUser(currentUser);
+  }); */
+
+  const login = async () => {
+    try {
+      const user = await signInWithEmailAndPassword(Auth, email, password);
+      console.log(user);
+    } catch (error) {
+      console.log(error.message);
+      setException(error.message);
+    }
+  };
+
+  const navigate = useNavigate();
+  const toRegister = () => navigate("/register");
+
   return (
     <RootDiv>
       <StyledMain>
@@ -208,37 +235,43 @@ export default function Login_Front() {
                   name="email"
                   type="text"
                   placeholder="전화번호, 사용자 이름 또는 이메일"
-                  onChange={null}
-                  value={null}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                  }}
+                  value={email}
                 />
                 <Input
                   name="passwd"
                   type="password"
                   placeholder="비밀번호"
-                  onChange={null}
-                  value={null}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                  }}
+                  value={password}
                 />
               </InputContainer>
               <ButtonsContainer>
-                <Button name="LogIn">로그인</Button>
-                  <StyledDiv4>
-                    <LineDivLeft>
-                    </LineDivLeft>
-                    <p>또는</p>
-                    <LineDivRight>
-                    </LineDivRight>
-                  </StyledDiv4>
-                <Button name="Register">회원가입</Button>
+                <Button name="LogIn" onClick={login}>
+                  로그인
+                </Button>
+                <StyledDiv4>
+                  <LineDivLeft></LineDivLeft>
+                  <p>또는</p>
+                  <LineDivRight></LineDivRight>
+                </StyledDiv4>
+                <Button name="Register" onClick={toRegister}>
+                  회원가입
+                </Button>
               </ButtonsContainer>
             </StyledDiv2>
-            
-              <p style={{ margin: "1px"  }}>앱을 다운로드하세요.</p>
+
+            <p style={{ margin: "1px" }}>앱을 다운로드하세요.</p>
             <StyledDiv3>
               <AppStore />
               <PlayStore />
             </StyledDiv3>
-
           </StyledDiv1>
+          {exception}
         </StyledArt>
       </StyledMain>
       <StyledFooter>
