@@ -1,9 +1,9 @@
 import { React } from "react";
 import "./App.css";
-import appRouter from "./appRouter";
+import AppRouter from "./appRouter";
 
 function App() {
-  return <appRouter />;
+  return <AppRouter />;
 }
 
 export default App;
