@@ -47,25 +47,18 @@ const StyledDiv0 = styled.div`
   }
 `
 const StyledDiv1 = styled.div`
-  height: 100%;
-  width: 50%;
+  height: 50%;
+  width: 38%;
   display: flex;
   align-items: center;
   flex-direction: column;
+  border: 1px solid #D8D8D8;
+  border-radius: 1px;
+  background: #FFFFFF;
+  margin: 0% 0px 50% 20px;
+  
 `
 const StyledDiv2 = styled.div`
-  height: 40%;
-  width: 70%;
-  display: flex
-  margin: 40% 0px 5% 0px;
-  background: #FFFFFF;
-  border: 1px solid #DBDBDB;
-  border-radius: 1px;
-  align-items: center;
-  flex-direction: column;
-  z-index: 2;
-`
-const StyledDiv3 = styled.div`
   height: 
 `
 
@@ -94,8 +87,8 @@ const Phone1 = styled.img.attrs({
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
 })`
-  width: 114px;
-  height: 73px;
+  width: 20%;
+  height: 12%;
   margin-top: 26px;
 `;
 
@@ -110,9 +103,7 @@ export default function Login_Front() {
               <Phone1 />
             </StyledDiv0>
             <StyledDiv1>
-              <StyledDiv2>
-                <HeaderImg />
-              </StyledDiv2>
+              <HeaderImg />       
             </StyledDiv1>
         </StyledArt>
       </StyledMain>
