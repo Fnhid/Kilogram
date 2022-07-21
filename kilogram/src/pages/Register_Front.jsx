@@ -3,7 +3,6 @@ import {
   createUserWithEmailAndPassword,
   database,
 } from "../../firebase.js";
-import { async } from "@firebase/util";
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";
 import styled from "styled-components";
@@ -85,27 +84,6 @@ const HeaderImg = styled.img.attrs({
   margin-top: 26px;
 `;
 
-/* async function writeUserData(username, name, email) {
-  try {
-    const docRef = await addDoc(collection(database, "users"), {
-      username: username,
-      name: name,
-      email: email,
-    });
-    console.log(docRef.id);
-  } catch (error) {
-    console.log(error.message);
-    setException(error.message);
-  } */
-
-/* const db = getDatabase();
-  set(ref(db, "users/" + username), {
-    username: username,
-    email: email,
-    name: name,
-  }); 
-} */
-
 function Register_Front() {
   const [email, setEmail] = useState("");
   const [password, setpassword] = useState("");
@@ -125,7 +103,7 @@ function Register_Front() {
       console.log(user);
       console.log(docRef.id);
     } catch (error) {
-      /* console.log(error.message); */
+      console.log(error.message);
       setException(error.message);
     }
   };
@@ -133,10 +111,6 @@ function Register_Front() {
   const navigate = useNavigate();
   const toLogin = () => navigate("/login");
 
-  /*   const onSubmit = () => {
-    register();
-    writeUserData(username, name, email);
-  }; */
   return (
     <StyledDiv0>
       <StyledDiv1>
