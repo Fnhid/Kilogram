@@ -21,8 +21,8 @@ const StyledArt = styled.article`
 `;
 
 const RootDiv = styled.div`
-  height: 1080px;
-  width: 1920px;
+  // height: 1080px;
+  // width: 1920px;
   display: flex;
   flex-direction: column;
   background: #fafafa;
