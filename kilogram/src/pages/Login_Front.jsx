@@ -3,6 +3,8 @@ import styled from "styled-components";
 import PhoneFrameSrc from "../assets/img/phone_frame.png";
 import PhoneSrc1 from "../assets/img/phone1.png";
 import PhoneSrc2 from "../assets/img/phone2.png";
+import AppStoreSrc from "../assets/img/appstore.png"
+import PlayStoreSrc from "../assets/img/playstore.png"
 import logo from "../assets/logo.svg";
 
 const StyledArt = styled.article`
@@ -32,8 +34,12 @@ const StyledMain = styled.main`
 `;
 
 const StyledFooter = styled.footer`
-  height: 30%;
+  height: 2%;
   width: 100%;
+  display: flex;
+  flex-direction: row;
+  margin-top: 50px;
+  justify-content: center;
 `;
 
 const StyledDiv0 = styled.div`
@@ -46,17 +52,21 @@ const StyledDiv0 = styled.div`
   }
 `;
 const StyledDiv1 = styled.div`
-  height: 50%;
-  width: 38%;
+  height: 80%;
+  width: 50%;
   display: flex;
   align-items: center;
   flex-direction: column;
 `;
 const StyledDiv2 = styled.div`
+  @media screen and (max-width: 850px) {
+    height: 100%;
+    width: 90%;
+  }
   height: 40%;
   width: 70%;
-  display: flex
-  margin: 40% 0px 5% 0px;
+  display: flex;
+  margin: -10% 10px 5% 0px;
   background: #FFFFFF;
   border: 1px solid #DBDBDB;
   border-radius: 1px;
@@ -67,7 +77,33 @@ const StyledDiv2 = styled.div`
   
 `;
 const StyledDiv3 = styled.div`
-  height: ;
+  display: flex;
+  flex-direction: row;
+`;
+const StyledDiv4 = styled.div`
+  margin-top: 5%;
+  margin-bottom: 1%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 10px;
+  width: 100%;
+`;
+
+
+const LineDivLeft = styled.div`
+  height: 1px;
+  width: 100px;
+  background: #DBDBDB;
+  margin-left: 1%;
+  margin-right: 5%;
+`;
+const LineDivRight = styled.div`
+  height: 1px;
+  width: 100px;
+  background: #DBDBDB;
+  margin-left: 5%;
+  margin-right: 1%;
 `;
 
 const PhoneFrame = styled.img.attrs({
@@ -95,6 +131,20 @@ const HeaderImg = styled.img.attrs({
   width: 20%;
   height: 12%;
   margin-top: 26px;
+`;
+
+const AppStore = styled.img.attrs({
+  src: `${AppStoreSrc}`,
+})`
+  margin-top: 26px;
+  margin-right: 10px;
+`;
+
+const PlayStore = styled.img.attrs({
+  src: `${PlayStoreSrc}`,
+})`
+  margin-top: 26px;
+  margin-left: 10px;
 `;
 
 const InputContainer = styled.div`
@@ -138,7 +188,7 @@ const Button = styled.button`
   border: none;
   color: white;
 
-  margin-top: 23px;
+  margin-top: 15px;
 `;
 
 export default function Login_Front() {
@@ -171,14 +221,29 @@ export default function Login_Front() {
               </InputContainer>
               <ButtonsContainer>
                 <Button name="LogIn">로그인</Button>
+                  <StyledDiv4>
+                    <LineDivLeft>
+                    </LineDivLeft>
+                    <p>또는</p>
+                    <LineDivRight>
+                    </LineDivRight>
+                  </StyledDiv4>
                 <Button name="Register">회원가입</Button>
               </ButtonsContainer>
             </StyledDiv2>
-            <p style={{ margin: "20px" }}>앱을 다운로드하세요</p>
+            
+              <p style={{ margin: "1px"  }}>앱을 다운로드하세요.</p>
+            <StyledDiv3>
+              <AppStore />
+              <PlayStore />
+            </StyledDiv3>
+
           </StyledDiv1>
         </StyledArt>
       </StyledMain>
-      <StyledFooter></StyledFooter>
+      <StyledFooter>
+        <p>2022 Kilogram from fnhid clonecoding</p>
+      </StyledFooter>
     </RootDiv>
   );
 }
