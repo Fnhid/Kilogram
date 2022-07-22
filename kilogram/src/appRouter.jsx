@@ -10,7 +10,7 @@ import {
 } from "react-router-dom";
 
 function Home() {
-  return <div></div>;
+  return <div>This is FXXcking Home</div>;
 }
 
 function Root({ isLoggedIn, userObj }) {
