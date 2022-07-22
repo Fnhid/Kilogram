@@ -2,7 +2,7 @@ import {
   Auth,
   createUserWithEmailAndPassword,
   database,
-} from "../../firebase.js";
+} from "../firebase.js";
 import {AppStore, PlayStore} from "../assets/Stores"
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";

@@ -3,6 +3,7 @@ import Register_Front from "./pages/Register_Front";
 import Login_Front from "./pages/Login_Front";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
+
 export default function AppRouter() {
   return (
     <BrowserRouter>

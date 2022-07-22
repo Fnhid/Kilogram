@@ -3,7 +3,7 @@ import { initializeApp } from "firebase/app";
 import {
   getAuth,
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
+  signInWithEmailAndPassword
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 /* import dotenv from "dotenv";
@@ -25,7 +25,7 @@ const firebaseConfig = {
 //
 // Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
-const Auth = getAuth(firebaseApp);
+const Auth = getAuth();
 const database = getFirestore(firebaseApp);
 
 //

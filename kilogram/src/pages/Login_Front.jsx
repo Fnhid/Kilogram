@@ -8,9 +8,9 @@ import {AppStore, PlayStore} from "../assets/Stores"
 import logo from "../assets/logo.svg";
 import {
   Auth,
-  signInWithEmailAndPassword,
   database
-} from "../../firebase.js";
+} from "../firebase.js";
+import {getAuth, signInWithEmailAndPassword} from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 const StyledArt = styled.article`
   height: 1030px;
@@ -188,8 +188,11 @@ export default function Login_Front() {
   const toRegister = () => navigate("/register"); 
   const login = async () => {
     try {
-      setException(" ");
-      const curUserInfo = await signInWithEmailAndPassword(Auth, Email, Password)
+      signInWithEmailAndPassword(Auth, email, password)
+        .then((userCredentaial) => {
+          const user = userCredentaial.user;
+          console.log(user);
+        })
     } catch (error) {
       setException(error.message);
     }
@@ -226,7 +229,7 @@ export default function Login_Front() {
                 />
               </InputContainer>
               <ButtonsContainer>
-                <Button name="LogIn" onclick={login}>로그인</Button>
+                <Button name="Login" onClick={login}>로그인</Button>
                   <StyledDiv4>
                     <LineDivLeft>
                     </LineDivLeft>
@@ -254,3 +257,4 @@ export default function Login_Front() {
     </RootDiv>
   );
 }
+
