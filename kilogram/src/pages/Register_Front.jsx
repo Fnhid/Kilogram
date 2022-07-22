@@ -3,7 +3,7 @@ import {
   createUserWithEmailAndPassword,
   database,
 } from "../../firebase.js";
-import { async } from "@firebase/util";
+import {AppStore, PlayStore} from "../assets/Stores"
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";
 import styled from "styled-components";
@@ -48,6 +48,9 @@ const StyledDiv3 = styled.div`
   justify-content: center;
 `;
 
+const StyledDiv4 = styled.div`
+  margin-bottom: 30px;
+`
 const Button = styled.button`
   width: 267px;
   height: 32px;
@@ -85,30 +88,9 @@ const HeaderImg = styled.img.attrs({
   margin-top: 26px;
 `;
 
-/* async function writeUserData(username, name, email) {
-  try {
-    const docRef = await addDoc(collection(database, "users"), {
-      username: username,
-      name: name,
-      email: email,
-    });
-    console.log(docRef.id);
-  } catch (error) {
-    console.log(error.message);
-    setException(error.message);
-  } */
-
-/* const db = getDatabase();
-  set(ref(db, "users/" + username), {
-    username: username,
-    email: email,
-    name: name,
-  }); 
-} */
-
 function Register_Front() {
   const [email, setEmail] = useState("");
-  const [password, setpassword] = useState("");
+  const [password, setPassword] = useState("");
   const [exception, setException] = useState(" ");
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
@@ -125,18 +107,13 @@ function Register_Front() {
       console.log(user);
       console.log(docRef.id);
     } catch (error) {
-      /* console.log(error.message); */
       setException(error.message);
     }
   };
-
+  
   const navigate = useNavigate();
   const toLogin = () => navigate("/login");
 
-  /*   const onSubmit = () => {
-    register();
-    writeUserData(username, name, email);
-  }; */
   return (
     <StyledDiv0>
       <StyledDiv1>
@@ -149,7 +126,7 @@ function Register_Front() {
             onChange={(e) => {
               setEmail(e.target.value);
             }}
-            value={email}
+            value={email || ''}
           />
           <Input
             name="name"
@@ -158,7 +135,7 @@ function Register_Front() {
             onChange={(e) => {
               setName(e.target.value);
             }}
-            value={name}
+            value={name || ''}
           />
           <Input
             name="username"
@@ -167,16 +144,16 @@ function Register_Front() {
             onChange={(e) => {
               setUsername(e.target.value);
             }}
-            value={username}
+            value={username || ''}
           />
           <Input
             type="passwd"
             name="password"
             placeholder="비밀번호"
             onChange={(e) => {
-              setpassword(e.target.value);
+              setPassword(e.target.value);
             }}
-            value={password}
+            value={password || ''}
           />
         </StyledDiv2>
         <div>
@@ -192,7 +169,11 @@ function Register_Front() {
           로그인
         </a>
       </StyledDiv3>
-      <p style={{ margin: "20px" }}>앱을 다운로드하세요.</p>
+      <p style={{ margin: "20px 20px 0 20px" }}>앱을 다운로드하세요.</p>
+      <StyledDiv4>
+      <AppStore />
+      <PlayStore />
+      </StyledDiv4>
       <p style={{ position: "absolute", bottom: "24px", color: "#ababab" }}>
         2022 Kilogram from fnhid clonecoding
       </p>
