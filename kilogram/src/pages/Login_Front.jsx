@@ -1,20 +1,17 @@
-import React, { useState } from "react";
+import {React, useState} from "react";
+import { async } from "@firebase/util";
 import styled from "styled-components";
 import PhoneFrameSrc from "../assets/img/phone_frame.png";
 import PhoneSrc1 from "../assets/img/phone1.png";
 import PhoneSrc2 from "../assets/img/phone2.png";
-import AppStoreSrc from "../assets/img/appstore.png";
-import PlayStoreSrc from "../assets/img/playstore.png";
+import {AppStore, PlayStore} from "../assets/Stores"
 import logo from "../assets/logo.svg";
 import {
-  onAuthStateChanged,
+  Auth,
   signInWithEmailAndPassword,
-  signOut,
-} from "firebase/auth";
-import { Auth } from "../../firebase";
-import { async } from "@firebase/util";
+  database
+} from "../../firebase.js";
 import { useNavigate } from "react-router-dom";
-
 const StyledArt = styled.article`
   height: 1030px;
   width: 1920px;
@@ -139,20 +136,6 @@ const HeaderImg = styled.img.attrs({
   margin-top: 26px;
 `;
 
-const AppStore = styled.img.attrs({
-  src: `${AppStoreSrc}`,
-})`
-  margin-top: 26px;
-  margin-right: 10px;
-`;
-
-const PlayStore = styled.img.attrs({
-  src: `${PlayStoreSrc}`,
-})`
-  margin-top: 26px;
-  margin-left: 10px;
-`;
-
 const InputContainer = styled.div`
   margin-top: 33px;
   display: flex;
@@ -198,27 +181,19 @@ const Button = styled.button`
 `;
 
 export default function Login_Front() {
-  const [exception, setException] = "";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [user, setUser] = useState({});
-  /*   onAuthStateChanged(Auth, (currentUser) => {
-    setUser(currentUser);
-  }); */
-
+  const [exception, setException] = useState("");
+  const navigate = useNavigate();
+  const toRegister = () => navigate("/register"); 
   const login = async () => {
     try {
-      const user = await signInWithEmailAndPassword(Auth, email, password);
-      console.log(user);
+      setException(" ");
+      const curUserInfo = await signInWithEmailAndPassword(Auth, Email, Password)
     } catch (error) {
-      console.log(error.message);
       setException(error.message);
     }
   };
-
-  const navigate = useNavigate();
-  const toRegister = () => navigate("/register");
-
   return (
     <RootDiv>
       <StyledMain>
@@ -238,7 +213,7 @@ export default function Login_Front() {
                   onChange={(e) => {
                     setEmail(e.target.value);
                   }}
-                  value={email}
+                  value={email || ''}
                 />
                 <Input
                   name="passwd"
@@ -247,21 +222,19 @@ export default function Login_Front() {
                   onChange={(e) => {
                     setPassword(e.target.value);
                   }}
-                  value={password}
+                  value={password || ''}
                 />
               </InputContainer>
               <ButtonsContainer>
-                <Button name="LogIn" onClick={login}>
-                  로그인
-                </Button>
-                <StyledDiv4>
-                  <LineDivLeft></LineDivLeft>
-                  <p>또는</p>
-                  <LineDivRight></LineDivRight>
-                </StyledDiv4>
-                <Button name="Register" onClick={toRegister}>
-                  회원가입
-                </Button>
+                <Button name="LogIn" onclick={login}>로그인</Button>
+                  <StyledDiv4>
+                    <LineDivLeft>
+                    </LineDivLeft>
+                    <p>또는</p>
+                    <LineDivRight>
+                    </LineDivRight>
+                  </StyledDiv4>
+                <Button name="Register" onClick={toRegister}>회원가입</Button>
               </ButtonsContainer>
             </StyledDiv2>
 
@@ -270,6 +243,7 @@ export default function Login_Front() {
               <AppStore />
               <PlayStore />
             </StyledDiv3>
+            <span>{exception}</span>
           </StyledDiv1>
           {exception}
         </StyledArt>
