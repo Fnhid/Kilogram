@@ -1,16 +1,18 @@
-import {React, useState} from "react";
+import { React, useState } from "react";
 import { async } from "@firebase/util";
 import styled from "styled-components";
 import PhoneFrameSrc from "../assets/img/phone_frame.png";
 import PhoneSrc1 from "../assets/img/phone1.png";
 import PhoneSrc2 from "../assets/img/phone2.png";
-import {AppStore, PlayStore} from "../assets/Stores"
+import { AppStore, PlayStore } from "../assets/Stores";
 import logo from "../assets/logo.svg";
+import { Auth, database } from "../firebase.js";
 import {
-  Auth,
-  database
-} from "../firebase.js";
-import {getAuth, signInWithEmailAndPassword} from "firebase/auth";
+  browserSessionPersistence,
+  getAuth,
+  setPersistence,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 const StyledArt = styled.article`
   height: 1030px;
@@ -185,8 +187,24 @@ export default function Login_Front() {
   const [password, setPassword] = useState("");
   const [exception, setException] = useState("");
   const navigate = useNavigate();
-  const toRegister = () => navigate("/register"); 
+  const toRegister = () => navigate("/register");
+
   const login = async () => {
+    setPersistence(Auth, browserSessionPersistence)
+      .then(() => {
+        return signInWithEmailAndPassword(Auth, email, password).then(
+          (userCredentaial) => {
+            const user = userCredentaial.user;
+            console.log(user);
+          }
+        );
+      })
+      .catch((error) => {
+        setException(error.message);
+      });
+  };
+
+  /* const login = async () => {
     try {
       signInWithEmailAndPassword(Auth, email, password)
         .then((userCredentaial) => {
@@ -196,7 +214,7 @@ export default function Login_Front() {
     } catch (error) {
       setException(error.message);
     }
-  };
+  }; */
   return (
     <RootDiv>
       <StyledMain>
@@ -216,7 +234,7 @@ export default function Login_Front() {
                   onChange={(e) => {
                     setEmail(e.target.value);
                   }}
-                  value={email || ''}
+                  value={email || ""}
                 />
                 <Input
                   name="passwd"
@@ -225,19 +243,21 @@ export default function Login_Front() {
                   onChange={(e) => {
                     setPassword(e.target.value);
                   }}
-                  value={password || ''}
+                  value={password || ""}
                 />
               </InputContainer>
               <ButtonsContainer>
-                <Button name="Login" onClick={login}>로그인</Button>
-                  <StyledDiv4>
-                    <LineDivLeft>
-                    </LineDivLeft>
-                    <p>또는</p>
-                    <LineDivRight>
-                    </LineDivRight>
-                  </StyledDiv4>
-                <Button name="Register" onClick={toRegister}>회원가입</Button>
+                <Button name="Login" onClick={login}>
+                  로그인
+                </Button>
+                <StyledDiv4>
+                  <LineDivLeft></LineDivLeft>
+                  <p>또는</p>
+                  <LineDivRight></LineDivRight>
+                </StyledDiv4>
+                <Button name="Register" onClick={toRegister}>
+                  회원가입
+                </Button>
               </ButtonsContainer>
             </StyledDiv2>
 
@@ -257,4 +277,3 @@ export default function Login_Front() {
     </RootDiv>
   );
 }
-

@@ -6,17 +6,31 @@ import { Auth } from "./firebase.js";
 function App() {
   const [init, setInit] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userObj, setUserObj] = useState(null);
   useEffect(() => {
     Auth.onAuthStateChanged((user) => {
-      if(user){
+      if (user) {
+        setUserObj({
+          displayName: user.email,
+          uid: user.uid,
+        });
         setIsLoggedIn(true);
       } else {
         setIsLoggedIn(false);
+        setUserObj(null);
       }
       setInit(true);
     });
   }, []);
-  return <AppRouter isLoggedIn={isLoggedIn}/>;
+
+  const refreshUser = () => {
+    const user = Auth.currentUser;
+    setUserObj({
+      displayName: user.email,
+      uid: user.uid,
+    });
+  };
+  return <AppRouter isLoggedIn={isLoggedIn} userObj={userObj} />;
 }
 
 export default App;
