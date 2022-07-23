@@ -15,8 +15,8 @@ import {
 } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 
-import Button from "../assets/Button";
-import Input from "../assets/Input";
+import Button from "../assets/components/Button";
+import Input from "../assets/components/Input";
 
 export default function Login_Front() {
   const [email, setEmail] = useState("");
@@ -167,7 +167,7 @@ const StyledDiv2 = styled.div`
     height: 100%;
     width: 90%;
   }
-  height: 40%;
+  height: 45%;
   width: 70%;
   display: flex;
   margin: -10% 10px 5% 0px;

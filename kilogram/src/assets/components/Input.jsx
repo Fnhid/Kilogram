@@ -11,7 +11,7 @@ const StyledInput = styled.input.attrs((props) => ({
   border: 1px solid #ececec;
   border-radius: 5px;
 
-  margin-bottom: 9px;
+  margin: 9px;
 
   ::placeholder {
     color: #aaacb0;
