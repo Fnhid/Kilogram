@@ -1,15 +1,12 @@
-import {
-  Auth,
-  createUserWithEmailAndPassword,
-  database,
-} from "../firebase.js";
-import {AppStore, PlayStore} from "../assets/Stores"
+import { Auth, createUserWithEmailAndPassword, database } from "../firebase.js";
+import { AppStore, PlayStore } from "../assets/Stores";
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
 
 import { useNavigate } from "react-router-dom";
+import { updateProfile } from "firebase/auth";
 
 const StyledDiv0 = styled.div`
   align-items: center;
@@ -50,7 +47,7 @@ const StyledDiv3 = styled.div`
 
 const StyledDiv4 = styled.div`
   margin-bottom: 30px;
-`
+`;
 const Button = styled.button`
   width: 267px;
   height: 32px;
@@ -99,6 +96,11 @@ function Register_Front() {
     try {
       setException(" ");
       const user = await createUserWithEmailAndPassword(Auth, email, password);
+      updateProfile(Auth.currentUser, {
+        displayName: name,
+      }).catch((error) => {
+        setException(error.message);
+      });
       const docRef = await addDoc(collection(database, "users"), {
         username: username,
         name: name,
@@ -110,7 +112,7 @@ function Register_Front() {
       setException(error.message);
     }
   };
-  
+
   const navigate = useNavigate();
   const toLogin = () => navigate("/login");
 
@@ -126,7 +128,7 @@ function Register_Front() {
             onChange={(e) => {
               setEmail(e.target.value);
             }}
-            value={email || ''}
+            value={email || ""}
           />
           <Input
             name="name"
@@ -135,7 +137,7 @@ function Register_Front() {
             onChange={(e) => {
               setName(e.target.value);
             }}
-            value={name || ''}
+            value={name || ""}
           />
           <Input
             name="username"
@@ -144,7 +146,7 @@ function Register_Front() {
             onChange={(e) => {
               setUsername(e.target.value);
             }}
-            value={username || ''}
+            value={username || ""}
           />
           <Input
             type="passwd"
@@ -153,7 +155,7 @@ function Register_Front() {
             onChange={(e) => {
               setPassword(e.target.value);
             }}
-            value={password || ''}
+            value={password || ""}
           />
         </StyledDiv2>
         <div>
@@ -171,8 +173,8 @@ function Register_Front() {
       </StyledDiv3>
       <p style={{ margin: "20px 20px 0 20px" }}>앱을 다운로드하세요.</p>
       <StyledDiv4>
-      <AppStore />
-      <PlayStore />
+        <AppStore />
+        <PlayStore />
       </StyledDiv4>
       <p style={{ position: "absolute", bottom: "24px", color: "#ababab" }}>
         2022 Kilogram from fnhid clonecoding

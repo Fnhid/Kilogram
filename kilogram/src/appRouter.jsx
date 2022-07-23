@@ -1,6 +1,7 @@
 import React from "react";
 import Register_Front from "./pages/Register_Front";
 import Login_Front from "./pages/Login_Front";
+import Home from "./pages/Home";
 import {
   BrowserRouter,
   Link,
@@ -9,11 +10,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-function Home() {
-  return <div>This is FXXcking Home</div>;
-}
-
-function Root({ isLoggedIn, userObj }) {
+function Root() {
   const navigate = useNavigate();
   const toHome = () => navigate("/");
   return (
@@ -33,10 +30,10 @@ function Root({ isLoggedIn, userObj }) {
   );
 }
 
-export default function AppRouter({ isLoggedIn, userObj }) {
+export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Root isLoggedIn={isLoggedIn} userObj={userObj} />
+      <Root />
     </BrowserRouter>
   );
 }
