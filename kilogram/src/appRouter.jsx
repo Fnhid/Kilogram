@@ -21,9 +21,14 @@ function Root({ isLoggedIn, userObj }) {
       <Route exacy path="/" element={<Home />} />
       <Route
         path="/register"
-        element={isLoggedIn ? toHome() : <Register_Front />}
+        /* element={isLoggedIn ? toHome() : <Register_Front />} */
+        element={<Register_Front />}
       />
-      <Route path="/login" element={isLoggedIn ? toHome() : <Login_Front />} />
+      <Route
+        path="/login"
+        /* element={isLoggedIn ? toHome() : <Login_Front />} /> */
+        element={<Login_Front />}
+      />
     </Routes>
   );
 }
