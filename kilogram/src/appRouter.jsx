@@ -8,23 +8,27 @@ import {
   Route,
   Routes,
   useNavigate,
+  Navigate,
 } from "react-router-dom";
 
+import useStore from "./store";
+
 function Root() {
-  const navigate = useNavigate();
-  const toHome = () => navigate("/");
+  /* const navigate = useNavigate();
+  const toHome = () => navigate("/"); */
+  const { isLoggedIn } = useStore();
   return (
     <Routes>
       <Route exacy path="/" element={<Home />} />
       <Route
         path="/register"
-        /* element={isLoggedIn ? toHome() : <Register_Front />} */
-        element={<Register_Front />}
+        element={isLoggedIn ? <Navigate to="/" /> : <Register_Front />}
+        /*  element={<Register_Front />} */
       />
       <Route
         path="/login"
-        /* element={isLoggedIn ? toHome() : <Login_Front />} /> */
-        element={<Login_Front />}
+        element={isLoggedIn ? <Navigate to="/" /> : <Login_Front />}
+        /* element={<Login_Front />} */
       />
     </Routes>
   );

@@ -2,88 +2,13 @@ import { Auth, createUserWithEmailAndPassword, database } from "../firebase.js";
 import { AppStore, PlayStore } from "../assets/Stores";
 import { collection, addDoc } from "firebase/firestore";
 import React, { useState } from "react";
+import Input from "../assets/Input.jsx";
+import Button from "../assets/Button.jsx";
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
 
 import { useNavigate } from "react-router-dom";
 import { updateProfile } from "firebase/auth";
-
-const StyledDiv0 = styled.div`
-  align-items: center;
-  flex-direction: column;
-  display: flex;
-  /*   justify-content: center; */
-`;
-
-const StyledDiv1 = styled.div`
-  width: 372px;
-  height: 417px;
-  display: flex;
-  /* justify-content: center; */
-  align-items: center;
-  flex-direction: column;
-  border: 1px solid #f2f2f2;
-  background-color: white;
-  margin-top: 92px;
-`;
-
-const StyledDiv2 = styled.div`
-  margin-top: 34px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-around;
-`;
-
-const StyledDiv3 = styled.div`
-  margin-top: 84px;
-  width: 372px;
-  height: 61px;
-  background-color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-
-const StyledDiv4 = styled.div`
-  margin-bottom: 30px;
-`;
-const Button = styled.button`
-  width: 267px;
-  height: 32px;
-
-  background: #0095f6;
-  border-radius: 5px;
-  border: none;
-  color: white;
-
-  margin-top: 23px;
-`;
-
-const Input = styled.input.attrs((props) => ({
-  placeholder: props.placeholder,
-}))`
-  width: 268px;
-  height: 36px;
-
-  background: #fafafa;
-  border: 1px solid #ececec;
-  border-radius: 5px;
-
-  margin-bottom: 9px;
-
-  ::placeholder {
-    color: #aaacb0;
-  }
-`;
-
-const HeaderImg = styled.img.attrs({
-  src: `${logo}`,
-})`
-  width: 114px;
-  height: 73px;
-  margin-top: 26px;
-`;
 
 function Register_Front() {
   const [email, setEmail] = useState("");
@@ -184,3 +109,52 @@ function Register_Front() {
 }
 
 export default Register_Front;
+
+const StyledDiv0 = styled.div`
+  align-items: center;
+  flex-direction: column;
+  display: flex;
+  /*   justify-content: center; */
+`;
+
+const StyledDiv1 = styled.div`
+  width: 372px;
+  height: 417px;
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  flex-direction: column;
+  border: 1px solid #f2f2f2;
+  background-color: white;
+  margin-top: 92px;
+`;
+
+const StyledDiv2 = styled.div`
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+`;
+
+const StyledDiv3 = styled.div`
+  margin-top: 84px;
+  width: 372px;
+  height: 61px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const StyledDiv4 = styled.div`
+  margin-bottom: 30px;
+`;
+
+const HeaderImg = styled.img.attrs({
+  src: `${logo}`,
+})`
+  width: 114px;
+  height: 73px;
+  margin-top: 26px;
+`;

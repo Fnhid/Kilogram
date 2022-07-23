@@ -14,6 +14,103 @@ import {
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
+
+import Button from "../assets/Button";
+import Input from "../assets/Input";
+
+export default function Login_Front() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [exception, setException] = useState("");
+  const navigate = useNavigate();
+  const toRegister = () => navigate("/register");
+
+  const login = async () => {
+    setPersistence(Auth, browserSessionPersistence)
+      .then(() => {
+        return signInWithEmailAndPassword(Auth, email, password).then(
+          (userCredentaial) => {
+            const user = userCredentaial.user;
+            console.log(user);
+          }
+        );
+      })
+      .catch((error) => {
+        setException(error.message);
+      });
+  };
+
+  return (
+    <RootDiv>
+      <StyledMain>
+        <StyledArt>
+          <StyledDiv0>
+            <PhoneFrame />
+            <Phone1 />
+          </StyledDiv0>
+          <StyledDiv1>
+            <StyledDiv2>
+              <HeaderImg />
+              <InputContainer>
+                <Input
+                  name="email"
+                  type="text"
+                  placeholder="전화번호, 사용자 이름 또는 이메일"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                  }}
+                  value={email || ""}
+                />
+                <Input
+                  name="passwd"
+                  type="password"
+                  placeholder="비밀번호"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                  }}
+                  value={password || ""}
+                />
+              </InputContainer>
+              <ButtonsContainer>
+                <Button
+                  name="Login"
+                  onClick={login}
+                  style={{ marginTop: "15px" }}
+                >
+                  로그인
+                </Button>
+                <StyledDiv4>
+                  <LineDivLeft></LineDivLeft>
+                  <p>또는</p>
+                  <LineDivRight></LineDivRight>
+                </StyledDiv4>
+                <Button
+                  name="Register"
+                  onClick={toRegister}
+                  style={{ marginTop: "15px" }}
+                >
+                  회원가입
+                </Button>
+              </ButtonsContainer>
+            </StyledDiv2>
+
+            <p style={{ margin: "1px" }}>앱을 다운로드하세요.</p>
+            <StyledDiv3>
+              <AppStore />
+              <PlayStore />
+            </StyledDiv3>
+            <span>{exception}</span>
+          </StyledDiv1>
+          {exception}
+        </StyledArt>
+      </StyledMain>
+      <StyledFooter>
+        <p>2022 Kilogram from fnhid clonecoding</p>
+      </StyledFooter>
+    </RootDiv>
+  );
+}
+
 const StyledArt = styled.article`
   height: 1030px;
   width: 1920px;
@@ -146,134 +243,9 @@ const InputContainer = styled.div`
   justify-content: space-around;
 `;
 
-const Input = styled.input.attrs((props) => ({
-  placeholder: props.placeholder,
-}))`
-  width: 268px;
-  height: 36px;
-
-  background: #fafafa;
-  border: 1px solid #ececec;
-  border-radius: 5px;
-
-  margin-bottom: 9px;
-
-  ::placeholder {
-    color: #aaacb0;
-  }
-`;
-
 const ButtonsContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-around;
 `;
-
-const Button = styled.button`
-  width: 267px;
-  height: 32px;
-
-  background: #0095f6;
-  border-radius: 5px;
-  border: none;
-  color: white;
-
-  margin-top: 15px;
-`;
-
-export default function Login_Front() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [exception, setException] = useState("");
-  const navigate = useNavigate();
-  const toRegister = () => navigate("/register");
-
-  const login = async () => {
-    setPersistence(Auth, browserSessionPersistence)
-      .then(() => {
-        return signInWithEmailAndPassword(Auth, email, password).then(
-          (userCredentaial) => {
-            const user = userCredentaial.user;
-            console.log(user);
-          }
-        );
-      })
-      .catch((error) => {
-        setException(error.message);
-      });
-  };
-
-  /* const login = async () => {
-    try {
-      signInWithEmailAndPassword(Auth, email, password)
-        .then((userCredentaial) => {
-          const user = userCredentaial.user;
-          console.log(user);
-        })
-    } catch (error) {
-      setException(error.message);
-    }
-  }; */
-  return (
-    <RootDiv>
-      <StyledMain>
-        <StyledArt>
-          <StyledDiv0>
-            <PhoneFrame />
-            <Phone1 />
-          </StyledDiv0>
-          <StyledDiv1>
-            <StyledDiv2>
-              <HeaderImg />
-              <InputContainer>
-                <Input
-                  name="email"
-                  type="text"
-                  placeholder="전화번호, 사용자 이름 또는 이메일"
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                  }}
-                  value={email || ""}
-                />
-                <Input
-                  name="passwd"
-                  type="password"
-                  placeholder="비밀번호"
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                  }}
-                  value={password || ""}
-                />
-              </InputContainer>
-              <ButtonsContainer>
-                <Button name="Login" onClick={login}>
-                  로그인
-                </Button>
-                <StyledDiv4>
-                  <LineDivLeft></LineDivLeft>
-                  <p>또는</p>
-                  <LineDivRight></LineDivRight>
-                </StyledDiv4>
-                <Button name="Register" onClick={toRegister}>
-                  회원가입
-                </Button>
-              </ButtonsContainer>
-            </StyledDiv2>
-
-            <p style={{ margin: "1px" }}>앱을 다운로드하세요.</p>
-            <StyledDiv3>
-              <AppStore />
-              <PlayStore />
-            </StyledDiv3>
-            <span>{exception}</span>
-          </StyledDiv1>
-          {exception}
-        </StyledArt>
-      </StyledMain>
-      <StyledFooter>
-        <p>2022 Kilogram from fnhid clonecoding</p>
-      </StyledFooter>
-    </RootDiv>
-  );
-}
