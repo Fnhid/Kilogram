@@ -1,3 +1,4 @@
+import { async } from "@firebase/util";
 import { React, useState, useEffect } from "react";
 import "./App.css";
 import AppRouter from "./appRouter";
@@ -6,7 +7,6 @@ import useStore from "./store";
 
 function App() {
   const [init, setInit] = useState(false);
-
   const { setDisplayName, setUid, setIsLoggedIn } = useStore();
 
   useEffect(() => {

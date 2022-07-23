@@ -1,5 +1,7 @@
 import React from "react";
+import Button from "../assets/Button";
 import useStore from "../store";
+import { Auth } from "../firebase";
 import Feed from "../assets/components/Feed"
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
@@ -58,6 +60,14 @@ export default function Home() {
     setUid,
     setIsLoggedIn,
   } = useStore();
+  async function handleLogOut() {
+    try {
+      await Auth.signOut();
+      setIsLoggedIn(false);
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
 
   return (
     <RootDiv>
@@ -65,6 +75,9 @@ export default function Home() {
         <HeaderImg />
         <StyledInput placeholder="검색" />
       </StyledHeader>
+      <Button onClick={handleLogOut}>로그아웃</Button>
     </RootDiv>
+      
+    
   );
 }
