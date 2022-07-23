@@ -1,5 +1,4 @@
 import React from "react";
-import App from "../App";
 import useStore from "../store";
 
 export default function Home() {

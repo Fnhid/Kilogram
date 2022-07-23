@@ -2,20 +2,10 @@ import React from "react";
 import Register_Front from "./pages/Register_Front";
 import Login_Front from "./pages/Login_Front";
 import Home from "./pages/Home";
-import {
-  BrowserRouter,
-  Link,
-  Route,
-  Routes,
-  useNavigate,
-  Navigate,
-} from "react-router-dom";
-
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import useStore from "./store";
 
 function Root() {
-  /* const navigate = useNavigate();
-  const toHome = () => navigate("/"); */
   const { isLoggedIn } = useStore();
   return (
     <Routes>

@@ -6,7 +6,7 @@ import PhoneSrc1 from "../assets/img/phone1.png";
 import PhoneSrc2 from "../assets/img/phone2.png";
 import { AppStore, PlayStore } from "../assets/Stores";
 import logo from "../assets/logo.svg";
-import { Auth, database } from "../firebase.js";
+import { Auth } from "../firebase.js";
 import {
   browserSessionPersistence,
   getAuth,

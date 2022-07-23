@@ -6,7 +6,6 @@ import Input from "../assets/Input.jsx";
 import Button from "../assets/Button.jsx";
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
-
 import { useNavigate } from "react-router-dom";
 import { updateProfile } from "firebase/auth";
 
