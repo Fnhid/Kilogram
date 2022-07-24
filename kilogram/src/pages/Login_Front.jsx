@@ -227,13 +227,6 @@ const Phone1 = styled.img.attrs({
   bottom: 15px;
 `;
 
-const HeaderImg = styled.img.attrs({
-  src: `${logo}`,
-})`
-  width: 20%;
-  height: 12%;
-  margin-top: 26px;
-`;
 
 const InputContainer = styled.div`
   margin-top: 33px;
@@ -248,4 +241,12 @@ const ButtonsContainer = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: space-around;
+`;
+
+const HeaderImg = styled.img.attrs({
+  src: `${logo}`,
+})`
+  width: 20%;
+  height: 12%;
+  margin-top: 26px;
 `;

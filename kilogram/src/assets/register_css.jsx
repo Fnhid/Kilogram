@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import logo from "./logo.svg";
+import Logo from "./icons";
 const StyledDiv0 = styled.div`
   align-items: center;
   flex-direction: column;
@@ -42,9 +42,10 @@ const StyledDiv4 = styled.div`
 `;
 
 const HeaderImg = styled.img.attrs({
-  src: `${logo}`,
+  src: `${Logo}`,
 })`
   width: 114px;
   height: 73px;
   margin-top: 26px;
 `;
+

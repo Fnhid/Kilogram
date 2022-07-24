@@ -1,17 +1,28 @@
 import React from "react";
-import Button from "../assets/Button";
+import Button from "../assets/components/Button";
 import useStore from "../store";
 import { Auth } from "../firebase";
 import Feed from "../assets/components/Feed"
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
 import Input from "../assets/components/Input.jsx";
+
+const HeaderImg = styled.img.attrs({
+  src: `${logo}`,
+})`
+  width: 57px;
+  height: 37px;
+  margin: 10px 15% 10px 25%;
+`;
+
 const RootDiv = styled.div`
   //height: 1900px;
   //width: 1920px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   background: #fafafa;
+  min-height: 483px;
 `;
 
 const StyledHeader = styled.header`
@@ -27,13 +38,6 @@ const StyledHeader = styled.header`
   left: -5px;
 `
 
-const HeaderImg = styled.img.attrs({
-  src: `${logo}`,
-})`
-  width: 57px;
-  height: 37px;
-  margin: 10px 15% 10px 25%;
-`;
 
 const StyledInput = styled.input.attrs((props) => ({
   placeholder: props.placeholder,
@@ -51,6 +55,18 @@ const StyledInput = styled.input.attrs((props) => ({
     color: #aaacb0;
   }
 `;
+
+const FeedsDiv = styled.div`
+  margin-top: 100px;
+  width: 495px;
+  height: 6000px;
+  border: 1px solid #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`
+
+
 export default function Home() {
   const {
     displayName,
@@ -75,6 +91,11 @@ export default function Home() {
         <HeaderImg />
         <StyledInput placeholder="검색" />
       </StyledHeader>
+      <FeedsDiv>
+        <Feed>
+
+        </Feed>
+      </FeedsDiv>
       <Button onClick={handleLogOut}>로그아웃</Button>
     </RootDiv>
       
