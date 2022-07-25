@@ -4,12 +4,11 @@ import Login_Front from "./pages/Login_Front";
 import Home from "./pages/Home";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import useStore from "./store";
-
 function Root() {
   const { isLoggedIn } = useStore();
   return (
     <Routes>
-      <Route exacy path="/" element={<Home />} />
+      <Route path="/" element={isLoggedIn ? <Home /> : <Navigate to="/login"/>} />
       <Route
         path="/register"
         element={isLoggedIn ? <Navigate to="/" /> : <Register_Front />}
