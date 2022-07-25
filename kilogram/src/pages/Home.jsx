@@ -2,7 +2,7 @@ import React from "react";
 import Button from "../assets/components/Button";
 import useStore from "../store";
 import { Auth } from "../firebase";
-import Feed from "../assets/components/Feed"
+import Feed from "../assets/components/Feed";
 import styled from "styled-components";
 import logo from "../assets/logo.svg";
 import Input from "../assets/components/Input.jsx";
@@ -36,8 +36,7 @@ const StyledHeader = styled.header`
   align-items: center;
   top: -5px;
   left: -5px;
-`
-
+`;
 
 const StyledInput = styled.input.attrs((props) => ({
   placeholder: props.placeholder,
@@ -64,8 +63,7 @@ const FeedsDiv = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-`
-
+`;
 
 export default function Home() {
   const {
@@ -80,6 +78,7 @@ export default function Home() {
     try {
       await Auth.signOut();
       setIsLoggedIn(false);
+      location.reload();
     } catch (error) {
       console.log(error.message);
     }
@@ -92,13 +91,9 @@ export default function Home() {
         <StyledInput placeholder="검색" />
       </StyledHeader>
       <FeedsDiv>
-        <Feed>
-
-        </Feed>
+        <Feed></Feed>
       </FeedsDiv>
       <Button onClick={handleLogOut}>로그아웃</Button>
     </RootDiv>
-      
-    
   );
 }
