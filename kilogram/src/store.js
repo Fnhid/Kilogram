@@ -11,7 +11,7 @@ const useStore = create((set) => ({
   setDisplayName: (input) => set({ displayName: input }),
   setUid: (input) => set({ uid: input }),
   setIsLoggedIn: (input) => set({ isLoggedIn: input }),
-  setIsNewFeedVisible: (input) => set({ isNewFeedVisible: input })
+  setIsNewFeedVisible: (input) => set({ isNewFeedVisible: input }),
   setPhotoURL: (input) => set({ photoURL: input }),
 }));
 
