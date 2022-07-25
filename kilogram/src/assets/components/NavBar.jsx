@@ -1,5 +1,21 @@
 import logo from "../logo.svg";
 import styled from "styled-components";
+import useStore from "../../store";
+import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
+export default function NavBar() {
+  const { photoURL } = useStore();
+  const navigate = useNavigate();
+  const toProfile = () => navigate("/profile");
+  return (
+    <StyledHeader>
+      <HeaderImg />
+      <StyledInput placeholder="검색" />
+      <img src={photoURL} onClick={toProfile} />
+    </StyledHeader>
+  );
+}
 
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
@@ -22,10 +38,7 @@ const StyledHeader = styled.header`
   left: -5px;
 `;
 
-
-const StyledInput = styled.input.attrs((props) => ({
-  
-}))`
+const StyledInput = styled.input.attrs((props) => ({}))`
   width: 10%;
   height: 60%;
 
@@ -39,12 +52,3 @@ const StyledInput = styled.input.attrs((props) => ({
     color: #aaacb0;
   }
 `;
-
-export default function NavBar() {
-    return (
-        <StyledHeader>
-            <HeaderImg />
-            <StyledInput placeholder="검색" />
-        </StyledHeader>
-    )
-}

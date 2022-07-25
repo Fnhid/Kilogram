@@ -22,6 +22,8 @@ function Register_Front() {
       const user = await createUserWithEmailAndPassword(Auth, email, password);
       updateProfile(Auth.currentUser, {
         displayName: name,
+        photoURL:
+          "https://firebasestorage.googleapis.com/v0/b/kilogram-react-clone.appspot.com/o/default_profile.jpg?alt=media&token=fc127029-5401-4ec7-88cd-da6c13f1142e",
       }).catch((error) => {
         setException(error.message);
       });
