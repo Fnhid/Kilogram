@@ -1,5 +1,7 @@
 import logo from "../logo.svg";
 import styled from "styled-components";
+import useStore from "../../store";
+import { Auth } from "../../firebase";
 
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
@@ -40,11 +42,36 @@ const StyledInput = styled.input.attrs((props) => ({
   }
 `;
 
+const LogoutButton = styled.button` 
+  width: 5%;
+  height: 5%;
+  background: #000000;
+`
+// test, should be modified later
+
 export default function NavBar() {
+    const {
+        displayName,
+        uid,
+        isLoggedIn,
+        setDisplayName,
+        setUid,
+        setIsLoggedIn,
+      } = useStore();
+      async function handleLogOut() {
+        try {
+          await Auth.signOut();
+          setIsLoggedIn(false);
+        } catch (error) {
+          console.log(error.message);
+        }
+      }
+    
     return (
         <StyledHeader>
             <HeaderImg />
             <StyledInput placeholder="검색" />
+            <LogoutButton onClick={handleLogOut}>로그아웃</LogoutButton>
         </StyledHeader>
     )
 }
