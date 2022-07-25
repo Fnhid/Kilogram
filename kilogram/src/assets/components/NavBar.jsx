@@ -2,13 +2,14 @@ import logo from "../logo.svg";
 import styled from "styled-components";
 import useStore from "../../store";
 import { Auth } from "../../firebase";
+import Door from "../icons";
 
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
 })`
   width: 57px;
   height: 37px;
-  margin: 10px 15% 10px 25%;
+  margin: 10px 10% 10px 25%;
 `;
 
 const StyledHeader = styled.header`
@@ -34,20 +35,19 @@ const StyledInput = styled.input.attrs((props) => ({
   background: #fafafa;
   border: 1px solid #ececec;
   border-radius: 5px;
-
-  margin-left: 5%;
+  margin-right: 5%;
+;
 
   ::placeholder {
     color: #aaacb0;
   }
 `;
 
-const LogoutButton = styled.button` 
-  width: 5%;
-  height: 5%;
-  background: #000000;
+const IconDiv = styled.div`
+  width: 24px;
+  height: 24px;
+  margin-left: 1%;
 `
-// test, should be modified later
 
 export default function NavBar() {
     const {
@@ -71,7 +71,9 @@ export default function NavBar() {
         <StyledHeader>
             <HeaderImg />
             <StyledInput placeholder="검색" />
-            <LogoutButton onClick={handleLogOut}>로그아웃</LogoutButton>
+            <IconDiv>
+              <Door onClick={handleLogOut} >로그아웃</Door>      
+            </IconDiv>  
         </StyledHeader>
     )
 }

@@ -9,8 +9,6 @@ import NavBar from "../assets/components/NavBar";
 
 
 const RootDiv = styled.div`
-  //height: 1900px;
-  //width: 1920px;
   display: flex;
   flex-direction: column;
   align-items: center;
