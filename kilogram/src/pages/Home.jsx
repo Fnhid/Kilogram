@@ -4,16 +4,10 @@ import useStore from "../store";
 import { Auth } from "../firebase";
 import Feed from "../assets/components/Feed"
 import styled from "styled-components";
-import logo from "../assets/logo.svg";
-import Input from "../assets/components/Input.jsx";
 
-const HeaderImg = styled.img.attrs({
-  src: `${logo}`,
-})`
-  width: 57px;
-  height: 37px;
-  margin: 10px 15% 10px 25%;
-`;
+import Input from "../assets/components/Input";
+import NavBar from "../assets/components/NavBar";
+
 
 const RootDiv = styled.div`
   //height: 1900px;
@@ -40,7 +34,7 @@ const StyledHeader = styled.header`
 
 
 const StyledInput = styled.input.attrs((props) => ({
-  placeholder: props.placeholder,
+  
 }))`
   width: 10%;
   height: 60%;
@@ -87,10 +81,8 @@ export default function Home() {
 
   return (
     <RootDiv>
-      <StyledHeader>
-        <HeaderImg />
-        <StyledInput placeholder="검색" />
-      </StyledHeader>
+      <NavBar>
+      </NavBar>
       <FeedsDiv>
         <Feed>
 
