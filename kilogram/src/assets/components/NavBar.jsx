@@ -1,9 +1,24 @@
 import {React, useEffect} from "react";
 import logo from "../logo.svg";
 import styled from "styled-components";
+import { Navigate, useNavigate } from "react-router-dom";
 import useStore from "../../store";
 import { Auth } from "../../firebase";
 import { Door, NewFeed } from "../icons";
+import { Navigate, useNavigate } from "react-router-dom";
+
+export default function NavBar() {
+  const { photoURL } = useStore();
+  const navigate = useNavigate();
+  const toProfile = () => navigate("/profile");
+  return (
+    <StyledHeader>
+      <HeaderImg />
+      <StyledInput placeholder="검색" />
+      <img src={photoURL} onClick={toProfile} />
+    </StyledHeader>
+  );
+}
 
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
@@ -26,10 +41,7 @@ const StyledHeader = styled.header`
   left: -5px;
 `;
 
-
-const StyledInput = styled.input.attrs((props) => ({
-  
-}))`
+const StyledInput = styled.input.attrs((props) => ({}))`
   width: 10%;
   height: 60%;
 
@@ -44,38 +56,11 @@ const StyledInput = styled.input.attrs((props) => ({
   }
 `;
 
-const IconDiv = styled.div`
-  width: 24px;
-  height: 24px;
-  margin-left: 1%;
-`
-
-
 export default function NavBar() {
-      const {
-        setIsNewFeedVisible,
-        isNewFeedVisible
-    } = useStore();
-      
-    async function handleLogOut() {
-      try {
-        await Auth.signOut();
-        setIsLoggedIn(false);
-      } catch (error) {
-        console.log(error.message);
-      }
-    }
-
     return (
         <StyledHeader>
             <HeaderImg />
             <StyledInput placeholder="검색" />
-            <IconDiv>
-              <NewFeed onClick={() => {setIsNewFeedVisible(true);}}></NewFeed>
-            </IconDiv>
-            <IconDiv>
-              <Door onClick={handleLogOut} >로그아웃</Door>      
-            </IconDiv>  
         </StyledHeader>
     )
 }

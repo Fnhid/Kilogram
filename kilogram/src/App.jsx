@@ -7,13 +7,14 @@ import useStore from "./store";
 
 function App() {
   const [init, setInit] = useState(false);
-  const { setDisplayName, setUid, setIsLoggedIn } = useStore();
+  const { setDisplayName, setUid, setIsLoggedIn, setPhotoURL } = useStore();
 
   useEffect(() => {
     Auth.onAuthStateChanged((user) => {
       if (user) {
         setDisplayName(user.displayName);
         setUid(user.uid);
+        setPhotoURL(user.photoURL);
         setIsLoggedIn(true);
       } else {
         setIsLoggedIn(false);
