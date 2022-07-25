@@ -1,8 +1,9 @@
+import {React, useEffect} from "react";
 import logo from "../logo.svg";
 import styled from "styled-components";
 import useStore from "../../store";
 import { Auth } from "../../firebase";
-import Door from "../icons";
+import { Door, NewFeed } from "../icons";
 
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
@@ -49,28 +50,29 @@ const IconDiv = styled.div`
   margin-left: 1%;
 `
 
+
 export default function NavBar() {
-    const {
-        displayName,
-        uid,
-        isLoggedIn,
-        setDisplayName,
-        setUid,
-        setIsLoggedIn,
-      } = useStore();
-      async function handleLogOut() {
-        try {
-          await Auth.signOut();
-          setIsLoggedIn(false);
-        } catch (error) {
-          console.log(error.message);
-        }
+      const {
+        setIsNewFeedVisible,
+        isNewFeedVisible
+    } = useStore();
+      
+    async function handleLogOut() {
+      try {
+        await Auth.signOut();
+        setIsLoggedIn(false);
+      } catch (error) {
+        console.log(error.message);
       }
-    
+    }
+
     return (
         <StyledHeader>
             <HeaderImg />
             <StyledInput placeholder="검색" />
+            <IconDiv>
+              <NewFeed onClick={() => {setIsNewFeedVisible(true);}}></NewFeed>
+            </IconDiv>
             <IconDiv>
               <Door onClick={handleLogOut} >로그아웃</Door>      
             </IconDiv>  

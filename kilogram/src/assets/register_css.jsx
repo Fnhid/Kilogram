@@ -40,12 +40,3 @@ const StyledDiv3 = styled.div`
 const StyledDiv4 = styled.div`
   margin-bottom: 30px;
 `;
-
-const HeaderImg = styled.img.attrs({
-  src: `${Logo}`,
-})`
-  width: 114px;
-  height: 73px;
-  margin-top: 26px;
-`;
-
