@@ -39,7 +39,11 @@ export default function Login_Front() {
         setException(error.message);
       });
   };
-
+  const onCheckEnter = (e) => {
+    if(e.key === "Enter") {
+      login()
+    }
+  }
   return (
     <RootDiv>
       <StyledMain>
@@ -51,7 +55,7 @@ export default function Login_Front() {
           <StyledDiv1>
             <StyledDiv2>
               <HeaderImg />
-              <InputContainer>
+              <InputContainer onKeyPress={onCheckEnter}>
                 <Input
                   name="email"
                   type="text"
@@ -228,7 +232,7 @@ const Phone1 = styled.img.attrs({
 `;
 
 
-const InputContainer = styled.div`
+const InputContainer = styled.form`
   margin-top: 33px;
   display: flex;
   flex-direction: column;

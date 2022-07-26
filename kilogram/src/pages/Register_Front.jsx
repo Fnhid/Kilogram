@@ -38,7 +38,11 @@ function Register_Front() {
       setException(error.message);
     }
   };
-
+  const onCheckEnter = (e) => {
+    if(e.key === "Enter") {
+      register()
+    }
+  }
   const navigate = useNavigate();
   const toLogin = () => navigate("/login");
 
@@ -46,7 +50,7 @@ function Register_Front() {
     <StyledDiv0>
       <StyledDiv1>
         <HeaderImg />
-        <StyledDiv2>
+        <StyledDiv2 onKeyPress={onCheckEnter}>
           <Input
             name="email"
             type="text"
@@ -130,7 +134,7 @@ const StyledDiv1 = styled.div`
   margin-top: 92px;
 `;
 
-const StyledDiv2 = styled.div`
+const StyledDiv2 = styled.form`
   margin-top: 34px;
   display: flex;
   flex-direction: column;
