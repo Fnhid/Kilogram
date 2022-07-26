@@ -6,8 +6,6 @@ import useStore from "../../store";
 import { Auth } from "../../firebase";
 import { Door, NewFeed } from "../icons";
 
-
-
 const HeaderImg = styled.img.attrs({
   src: `${logo}`,
 })`
@@ -49,13 +47,22 @@ const StyledInput = styled.input.attrs((props) => ({}))`
   }
 `;
 
+
+const ProfileImg = styled.img.attrs((props) => ({
+  src: `${props.src}`,
+}))`
+  height: 30px;
+  width: 30px;
+  border: 1px solid #dfdfdf;
+  border-radius: 50%;
+`
+
 export default function NavBar() {
   const {
     setIsNewFeedVisible,
     isNewFeedVisible,
     photoURL
 } = useStore();
-  
   const navigate = useNavigate();
   const toProfile = () => navigate("/profile");
   async function handleLogOut() {
@@ -75,8 +82,10 @@ export default function NavBar() {
       </IconDiv>
       <IconDiv>
               <Door onClick={handleLogOut} >로그아웃</Door>      
-      </IconDiv>  
-      <img src={photoURL} onClick={toProfile} />
+      </IconDiv>
+      <IconDiv>  
+      <ProfileImg  onClick={toProfile} />
+      </IconDiv>
     </StyledHeader>
   );
 }
