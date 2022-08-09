@@ -36,7 +36,8 @@ export default function Login_Front() {
         );
       })
       .catch((error) => {
-        setException(error.message);
+        setException("올바르지 않은 계정 정보입니다.");
+        console.log(error.message);
       });
   };
   const onCheckEnter = (e) => {
@@ -96,6 +97,8 @@ export default function Login_Front() {
                   회원가입
                 </Button>
               </ButtonsContainer>
+              
+            <ErrorSpan>{exception}</ErrorSpan>
             </StyledDiv2>
 
             <p style={{ margin: "1px" }}>앱을 다운로드하세요.</p>
@@ -103,9 +106,7 @@ export default function Login_Front() {
               <AppStore />
               <PlayStore />
             </StyledDiv3>
-            <span>{exception}</span>
           </StyledDiv1>
-          {exception}
         </StyledArt>
       </StyledMain>
       <StyledFooter>
@@ -115,6 +116,10 @@ export default function Login_Front() {
   );
 }
 
+const ErrorSpan = styled.span`
+  margin: 10px;
+  color: #ed4956;
+`;
 const StyledArt = styled.article`
   height: 1030px;
   width: 1920px;
@@ -171,7 +176,7 @@ const StyledDiv2 = styled.div`
     height: 100%;
     width: 90%;
   }
-  height: 45%;
+  height: 55%;
   width: 70%;
   display: flex;
   margin: -10% 10px 5% 0px;
