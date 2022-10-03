@@ -16,6 +16,7 @@ function App() {
         setUid(user.uid);
         setPhotoURL(user.photoURL);
         setIsLoggedIn(true);
+        console.log(user.photoURL);
       } else {
         setIsLoggedIn(false);
       }

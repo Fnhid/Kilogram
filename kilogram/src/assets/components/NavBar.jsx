@@ -49,7 +49,7 @@ const StyledInput = styled.input.attrs((props) => ({}))`
 
 
 const ProfileImg = styled.img.attrs((props) => ({
-  src: `${props.src}`,
+  src: props.photoURL,
 }))`
   height: 30px;
   width: 30px;
@@ -78,7 +78,7 @@ export default function NavBar() {
       <HeaderImg />
       <StyledInput placeholder="검색" />
       <IconDiv>  
-      <ProfileImg  onClick={toProfile} />
+      <ProfileImg photoURL={photoURL} onClick={toProfile} />
       </IconDiv>
       <IconDiv>
               <NewFeed onClick={() => {setIsNewFeedVisible(true);}}></NewFeed>

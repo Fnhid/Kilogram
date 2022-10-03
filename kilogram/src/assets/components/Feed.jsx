@@ -2,28 +2,28 @@ import React from "react";
 import Button from "./Button";
 import styled from "styled-components";
 import Input from "./Input.jsx";
-import defaultProfileImgSrc from "../img/default_profile.jpg";
 import defaultFeedImgSrc from "../img/default_image.png";
+import useStore from "../../store";
 import {Emoji,
   Bookmark,
   Comment,
   Like,
   Share,
   More} from "../icons";
-
+const ProfileImg = styled.img.attrs((props) => ({
+  src: props.photoURL,
+}))`
+  height: 30px;
+  width: 30px;
+  border: 1px solid #dfdfdf;
+  border-radius: 50%;
+`
 const FeedImg = styled.img.attrs({
   src: `${defaultFeedImgSrc}`,
 })`
   width: 470px;
   height: 470px;
 
-`
-const ProfileImg = styled.img.attrs({
-  src: `${defaultProfileImgSrc}`, 
-})`
-  width: 32px;
-  height: 32px;
-  margin-right: 385px;
 `
 
 const FeedDiv = styled.div`
@@ -80,10 +80,13 @@ const CommentDiv = styled.section`
 `
 
 export default function Feed() {
+  const {
+    photoURL
+  } = useStore();
     return (
         <FeedDiv>
         <ProfileDiv>
-          <ProfileImg>
+          <ProfileImg photoURL={photoURL}>
           </ProfileImg>
           <More />
         </ProfileDiv>
@@ -118,4 +121,3 @@ export default function Feed() {
     )
 
 }
-
