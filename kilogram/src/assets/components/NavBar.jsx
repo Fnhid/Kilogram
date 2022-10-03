@@ -1,4 +1,4 @@
-import {React, useEffect} from "react";
+import { React, useEffect } from "react";
 import logo from "../logo.svg";
 import styled from "styled-components";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -12,6 +12,7 @@ const HeaderImg = styled.img.attrs({
   width: 57px;
   height: 37px;
   margin: 10px 10% 10px 25%;
+  cursor: pointer;
 `;
 
 const StyledHeader = styled.header`
@@ -30,7 +31,8 @@ const IconDiv = styled.div`
   width: 24px;
   height: 24px;
   margin-left: 1%;
-`
+  cursor: pointer;
+`;
 
 const StyledInput = styled.input.attrs((props) => ({}))`
   width: 10%;
@@ -40,13 +42,10 @@ const StyledInput = styled.input.attrs((props) => ({}))`
   border: 1px solid #ececec;
   border-radius: 5px;
   margin-right: 5%;
-;
-
   ::placeholder {
     color: #aaacb0;
   }
 `;
-
 
 const ProfileImg = styled.img.attrs((props) => ({
   src: props.photoURL,
@@ -55,14 +54,11 @@ const ProfileImg = styled.img.attrs((props) => ({
   width: 30px;
   border: 1px solid #dfdfdf;
   border-radius: 50%;
-`
+  cursor: pointer;
+`;
 
 export default function NavBar() {
-  const {
-    setIsNewFeedVisible,
-    isNewFeedVisible,
-    photoURL
-} = useStore();
+  const { setIsNewFeedVisible, isNewFeedVisible, photoURL } = useStore();
   const navigate = useNavigate();
   const toProfile = () => navigate("/profile");
   async function handleLogOut() {
@@ -77,14 +73,18 @@ export default function NavBar() {
     <StyledHeader>
       <HeaderImg />
       <StyledInput placeholder="검색" />
-      <IconDiv>  
-      <ProfileImg photoURL={photoURL} onClick={toProfile} />
+      <IconDiv>
+        <ProfileImg photoURL={photoURL} onClick={toProfile} />
       </IconDiv>
       <IconDiv>
-              <NewFeed onClick={() => {setIsNewFeedVisible(true);}}></NewFeed>
+        <NewFeed
+          onClick={() => {
+            setIsNewFeedVisible(true);
+          }}
+        ></NewFeed>
       </IconDiv>
       <IconDiv>
-              <Door onClick={handleLogOut} >로그아웃</Door>      
+        <Door onClick={handleLogOut}>로그아웃</Door>
       </IconDiv>
     </StyledHeader>
   );
