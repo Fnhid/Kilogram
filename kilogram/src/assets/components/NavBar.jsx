@@ -77,14 +77,14 @@ export default function NavBar() {
     <StyledHeader>
       <HeaderImg />
       <StyledInput placeholder="검색" />
+      <IconDiv>  
+      <ProfileImg  onClick={toProfile} />
+      </IconDiv>
       <IconDiv>
               <NewFeed onClick={() => {setIsNewFeedVisible(true);}}></NewFeed>
       </IconDiv>
       <IconDiv>
               <Door onClick={handleLogOut} >로그아웃</Door>      
-      </IconDiv>
-      <IconDiv>  
-      <ProfileImg  onClick={toProfile} />
       </IconDiv>
     </StyledHeader>
   );
