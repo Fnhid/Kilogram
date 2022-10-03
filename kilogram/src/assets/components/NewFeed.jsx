@@ -50,6 +50,7 @@ const StyledImg = styled.img.attrs({
 })`
   height: 100%;
   aspect-ratio: 1/1;
+  cursor: pointer;
 `;
 
 const TextZoneDiv = styled.div`
@@ -69,6 +70,7 @@ const SubmitButton = styled.div`
   width: 100%;
   height: 10%;
   background: #0095F6;
+  cursor: pointer;
 `
 
 function disableScroll(){

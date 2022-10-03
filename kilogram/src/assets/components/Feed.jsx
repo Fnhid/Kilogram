@@ -17,6 +17,13 @@ const ProfileImg = styled.img.attrs((props) => ({
   width: 30px;
   border: 1px solid #dfdfdf;
   border-radius: 50%;
+  margin-right: 10px;
+  cursor: pointer;
+`
+const MoreDiv = styled.div`
+  align-items: center;
+  margin-left: 5px;
+  cursor: pointer;
 `
 const FeedImg = styled.img.attrs({
   src: `${defaultFeedImgSrc}`,
@@ -54,6 +61,7 @@ const IconDiv = styled.div`
   width: 24px;
   height: 24px;
   margin-left: 10px;
+  cursor: pointer;
 `
 const LikeDiv = styled.section`
   width: 470px;
@@ -88,7 +96,10 @@ export default function Feed() {
         <ProfileDiv>
           <ProfileImg photoURL={photoURL}>
           </ProfileImg>
-          <More />
+          Noob
+          <MoreDiv>
+            <More/>
+          </MoreDiv>
         </ProfileDiv>
         <FeedImg>
         </FeedImg>
