@@ -5,6 +5,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword
 } from "firebase/auth";
+import { getStorage } from 'firebase/storage';
 import { getFirestore } from "firebase/firestore";
 /* import dotenv from "dotenv";
 dotenv.config(); */
@@ -27,10 +28,11 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const Auth = getAuth();
 const database = getFirestore(firebaseApp);
-
+const storage = getStorage(firebaseApp);
 //
 // 꼭 이렇게 해야하는 건 아니니까 편한대로 해당 스크립트에서 import해서 사용해도 된다
 export {
+  storage,
   Auth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,

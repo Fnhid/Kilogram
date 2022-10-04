@@ -1,7 +1,9 @@
-import {React, useEffect} from 'react';
+import {React, useEffect, useRef} from 'react';
 import useStore from "../../store";
+import {storage} from "../../firebase"
 import styled from "styled-components";
-import defaultFeedImgSrc from "../img/default_image.png";
+import { useCallback } from 'react';
+import { ref } from "firebase/storage";
 
 const Bodyblackout = styled.div`
   width: 110%;
@@ -45,12 +47,18 @@ const ContentDiv = styled.div`
   flex-direction: row;
   
 `; 
-const StyledImg = styled.img.attrs({
-  src: `${defaultFeedImgSrc}`,
-})`
+const StyledImgDiv = styled.div`
   height: 100%;
   aspect-ratio: 1/1;
   cursor: pointer;
+  text-align: center;
+`;
+const StyledImg = styled.img.attrs((props) => ({
+  src: props.photoUploadURL,
+}))`
+  max-height: 100%;
+  max-width: 100%;
+  
 `;
 
 const TextZoneDiv = styled.div`
@@ -81,36 +89,62 @@ function enableScroll(){
 }
 
 export default function NewFeed() {
-    useEffect(() => {
-        disableScroll();
-        return () => enableScroll();
-    }, []);
+  const {
+    setPhotoUploadFile,
+    photoUploadFile,
+    setPhotoUploadURL,
+    photoUploadURL,
+    setIsNewFeedVisible,
+    isNewFeedVisible,
+    preview,
+    setPreview,
+  } = useStore();
+  useEffect(() => {
+      disableScroll();
+      return () => enableScroll();
+  }, []);
+  
+  const handleUploadChange = e => {
+    const {target:{files, value}} = e;
+    const theFile = files[0];
+    const reader = new FileReader();
+    setPhotoUploadFile(value)
+    reader.onloadend = (finishedEvent) => {
+      const { currentTarget: {result}} = finishedEvent
+      setPhotoUploadURL(result)
+      console.log(setPhotoUploa)
+    }
+    reader.readAsDataURL(theFile);
+  };
 
-    const {
-        setIsNewFeedVisible,
-        isNewFeedVisible
-    } = useStore();
-    console.log(isNewFeedVisible);
+  //const uploadTask = storage.ref(`/images/${photoUploadFile.name}`).put(photoUploadFile)
+  const inputFile = useRef(null)
+  const onFileUpload = () => {
+    inputFile.current.click();
 
-    return (
-        <>
-        <Bodyblackout onClick={() => {setIsNewFeedVisible(false);}}/>
-        <Write>
-          <HeaderDiv>
-            새 게시물 만들기
-          </HeaderDiv>
-          <ContentDiv>
-            <StyledImg>
-            </StyledImg>
-            <TextZoneDiv>
-              <TextAreaDiv placeholder="문구 입력...">
-              </TextAreaDiv>
-              <SubmitButton>
-                공유하기
-              </SubmitButton>
-            </TextZoneDiv>
-          </ContentDiv>
-        </Write>
-        </>
-    )
+  };
+  return (
+      <>
+      <Bodyblackout onClick={() => {setIsNewFeedVisible(false);}}/>
+      <Write>
+        <HeaderDiv>
+          새 게시물 만들기
+        </HeaderDiv>
+        <ContentDiv>
+        <StyledImgDiv onClick={onFileUpload} >
+        <StyledImg photoUploadURL={photoUploadURL}></StyledImg>
+        </StyledImgDiv>
+          <TextZoneDiv>
+            <TextAreaDiv placeholder="문구 입력...">
+            </TextAreaDiv>
+            <SubmitButton onClick={() => {console.log("HI");}}>
+              공유하기
+            </SubmitButton>
+          </TextZoneDiv>
+        </ContentDiv>
+      </Write>
+      <input type='file' id='file' ref={inputFile} onChange={handleUploadChange} accept="image/gif, image/jpeg, image/png" style={{display: 'none'}}/>
+      </>
+      
+  )
 }
