@@ -18,6 +18,7 @@ const FeedArray = [
   },
 ];
 export default function Feed() {
+  
   return (
     <>
       {FeedArray &&

@@ -83,17 +83,18 @@ const CommentDiv = styled.section`
 `;
 
 export default function FeedFactory_test(feedObj) {
+  const feedObjects = feedObj.feedObj;
   const { photoURL } = useStore();
   return (
     <FeedDiv>
       <ProfileDiv>
         <ProfileImg photoURL={photoURL}></ProfileImg>
-        {feedObj.displayName}
+        {feedObjects.displayName}
         <MoreDiv>
           <More />
         </MoreDiv>
       </ProfileDiv>
-      {feedObj.feedImg ? feedObj.feedImg : <FeedImg />}
+      {feedObjects.feedImg ? feedObjects.feedImg : <FeedImg />}
       <IconsDiv>
         <IconDiv>
           <Like />
@@ -105,9 +106,9 @@ export default function FeedFactory_test(feedObj) {
           <Share />
         </IconDiv>
       </IconsDiv>
-      <LikeDiv>{feedObj.likes}</LikeDiv>
+      <LikeDiv>{feedObjects.likes}</LikeDiv>
       <ContentDiv></ContentDiv>
-      <TimeDiv>{feedObj.uploadedTime}</TimeDiv>
+      <TimeDiv>{feedObjects.uploadedTime}</TimeDiv>
       <CommentDiv>
         <IconDiv>
           <Emoji />
