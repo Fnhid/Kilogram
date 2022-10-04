@@ -34,7 +34,6 @@ export default function Home() {
       <NavBar></NavBar>
       <FeedsDiv>
         <Feed></Feed>
-        <Feed></Feed>
       </FeedsDiv>
     </RootDiv>
   );
